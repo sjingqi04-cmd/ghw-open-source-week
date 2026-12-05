@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Save GitHub preview images</title></head>
+<body>
+<h1>Save GitHub preview images</h1>
+<p id="status">Saving...</p>
+<script>
+const map = {
+  commit: "https://opengraph.githubassets.com/1/sjingqi04-cmd/ghw-open-source-week/commit/9158b992cbdce7d4ae8ce8cc9dd3259cfb6eee16"
+};
+const key = location.hash.slice(1) || "commit";
+const url = map[key];
+async function run() {
+  try {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ghw-" + key + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.getElementById("status").textContent = "Downloaded ghw-" + key + ".png";
+  } catch (e) {
+    document.getElementById("status").textContent = "Failed: " + e.message;
+  }
+}
+run();
+</script>
+</body>
+</html>
